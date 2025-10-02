@@ -1,0 +1,5 @@
+<h1>Invoice {{ invoice.id }}</h1>
+<p>Client: {{ invoice.client }}</p>
+<p>Description: {{ invoice.description }}</p>
+<p>Amount: ${{ invoice.amount }}</p>
+<p>Status: {% if invoice.paid %}PAID{% else %}UNPAID{% endif %}</p>

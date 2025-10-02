@@ -1,0 +1,12 @@
+<h1>Invoice {{ invoice.id }}</h1>
+<p>Client: {{ invoice.client }}</p>
+<p>Description: {{ invoice.description }}</p>
+<p>Amount: ${{ invoice.amount }}</p>
+{% if not invoice.paid %}
+<form method="POST" action="/pay/stripe/create-session/{{ invoice.id }}">
+  <button>Pay with Stripe</button>
+</form>
+{% else %}
+<p><b>PAID</b></p>
+{% endif %}
+<a href="/invoice/{{ invoice.id }}/download">Download</a>

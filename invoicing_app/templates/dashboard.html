@@ -1,0 +1,3 @@
+<h1>Dashboard</h1>
+<a href="/invoice/new">New Invoice</a>
+<ul>{% for inv in invoices %}<li><a href="/invoice/{{ inv.id }}">Invoice {{ inv.id }} - {{ inv.client }} - {{ inv.amount }} {% if inv.paid %}[PAID]{% endif %}</a></li>{% endfor %}</ul>
